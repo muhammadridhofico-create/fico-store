@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toko Baju Muslim - Busana Muslim Modern</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2d8659 0%, #1e5a3a 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ff6b6b;
+            color: white;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #2d8659 0%, #1e5a3a 100%);
+            color: white;
+            text-align: center;
+            padding: 5rem 20px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .btn {
+            background: white;
+            color: #2d8659;
+            padding: 14px 35px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #2d8659;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 3rem;
+        }
+
+        .category-filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 25px;
+            border: 2px solid #2d8659;
+            background: white;
+            color: #2d8659;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: #2d8659;
+            color: white;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #a8e6cf 0%, #dcedc8 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            position: relative;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #ff6b6b;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-category {
+            font-size: 0.9rem;
+            color: #2d8659;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-name {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .product-desc {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .product-price {
+            font-size: 1.6rem;
+            color: #2d8659;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .product-size {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .size-option {
+            padding: 5px 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .size-option:hover {
+            border-color: #2d8659;
+            color: #2d8659;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            background: #2d8659;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background: #1e5a3a;
+        }
+
+        footer {
+            background: #1e5a3a;
+            color: white;
+            text-align: center;
+            padding: 3rem 20px;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #a8e6cf;
+        }
+
+        .footer-section p, .footer-section a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            line-height: 2;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 1000;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            margin: 50px auto;
+            padding: 2rem;
+            border-radius: 15px;
+            position: relative;
+            overflow-y: auto;
+        }
+
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #666;
+            transition: color 0.3s;
+        }
+
+        .close:hover {
+            color: #ff6b6b;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .cart-item-price {
+            color: #2d8659;
+            font-weight: bold;
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+        }
+
+        .cart-total {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 2px solid #2d8659;
+            text-align: right;
+            color: #2d8659;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background: #2d8659;
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-top: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .checkout-btn:hover {
+            background: #1e5a3a;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">🕌 Busana Muslim</div>
+            <ul class="nav-links">
+                <li><a href="#home">Beranda</a></li>
+                <li><a href="#products">Produk</a></li>
+                <li><a href="#about">Tentang</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+            <div class="cart-icon" onclick="toggleCart()">
+                🛒
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <h1>Busana Muslim Modern & Syar'i</h1>
+        <p>Koleksi Terlengkap untuk Pria, Wanita, dan Anak</p>
+        <button class="btn" onclick="document.getElementById('products').scrollIntoView({behavior: 'smooth'})">
+            Lihat Koleksi
+        </button>
+    </section>
+
+    <div class="container" id="products">
+        <h2 class="section-title">Koleksi Terbaru</h2>
+        <p class="section-subtitle">Pilih busana muslim favorit Anda dengan kualitas terbaik</p>
+        
+        <div class="category-filters">
+            <button class="filter-btn active" onclick="filterProducts('semua')">Semua</button>
+            <button class="filter-btn" onclick="filterProducts('wanita')">Wanita</button>
+            <button class="filter-btn" onclick="filterProducts('pria')">Pria</button>
+            <button class="filter-btn" onclick="filterProducts('anak')">Anak</button>
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+    </div>
+
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="toggleCart()">&times;</span>
+            <h2>Keranjang Belanja</h2>
+            <div id="cartItems"></div>
+            <div class="cart-total" id="cartTotal">Total: Rp 0</div>
+            <button class="checkout-btn" onclick="checkout()">
+                Lanjut ke Pembayaran
+            </button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-info">
+                <div class="footer-section">
+                    <h3>Tentang Kami</h3>
+                    <p>Toko Busana Muslim terpercaya dengan koleksi lengkap dan berkualitas untuk seluruh keluarga.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Kontak</h3>
+                    <p>Email: info@busamuslim.com</p>
+                    <p>WhatsApp: 0812-3456-7890</p>
+                    <p>Instagram: @busamuslim</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Jam Operasional</h3>
+                    <p>Senin - Sabtu: 08.00 - 20.00</p>
+                    <p>Minggu: 09.00 - 18.00</p>
+                </div>
+            </div>
+            <p>&copy; 2024 Busana Muslim. Semua hak dilindungi.</p>
+        </div>
+    </footer>
+
+    <script>
+        const products = [
+            { id: 1, name: 'Gamis Syar\'i Premium', category: 'wanita', price: 350000, desc: 'Gamis syar\'i dengan bahan premium, nyaman dipakai', emoji: '👗', badge: 'Best Seller' },
+            { id: 2, name: 'Hijab Voal Turki', category: 'wanita', price: 75000, desc: 'Hijab premium dari bahan voal turki berkualitas', emoji: '🧕', badge: '' },
+            { id: 3, name: 'Tunik Casual', category: 'wanita', price: 185000, desc: 'Tunik casual untuk aktivitas sehari-hari', emoji: '👚', badge: '' },
+            { id: 4, name: 'Mukena Katun Jepang', category: 'wanita', price: 225000, desc: 'Mukena dari katun jepang lembut dan adem', emoji: '🕌', badge: 'New' },
+            { id: 5, name: 'Koko Lengan Panjang', category: 'pria', price: 175000, desc: 'Baju koko lengan panjang untuk pria', emoji: '👔', badge: '' },
+            { id: 6, name: 'Jubah Saudi Premium', category: 'pria', price: 425000, desc: 'Jubah pria model Saudi dengan bahan premium', emoji: '🧥', badge: 'Premium' },
+            { id: 7, name: 'Sarung Tenun', category: 'pria', price: 150000, desc: 'Sarung tenun berkualitas tinggi', emoji: '🎀', badge: '' },
+            { id: 8, name: 'Peci Songkok', category: 'pria', price: 65000, desc: 'Peci songkok untuk pelengkap busana muslim', emoji: '🎩', badge: '' },
+            { id: 9, name: 'Gamis Anak Perempuan', category: 'anak', price: 125000, desc: 'Gamis lucu untuk anak perempuan', emoji: '👧', badge: '' },
+            { id: 10, name: 'Koko Anak Laki-laki', category: 'anak', price: 95000, desc: 'Baju koko nyaman untuk anak laki-laki', emoji: '👦', badge: '' },
+            { id: 11, name: 'Jilbab Anak Instant', category: 'anak', price: 45000, desc: 'Jilbab instant praktis untuk anak', emoji: '🧕', badge: '' },
+            { id: 12, name: 'Set Gamis Couple Ibu Anak', category: 'wanita', price: 450000, desc: 'Set gamis couple untuk ibu dan anak', emoji: '👩‍👧', badge: 'Best Seller' },
+            { id: 13, name: 'Khimar Syar\'i', category: 'wanita', price: 135000, desc: 'Khimar syar\'i menutup dada dengan sempurna', emoji: '🧕', badge: '' },
+            { id: 14, name: 'Celana Sirwal', category: 'pria', price: 125000, desc: 'Celana sirwal nyaman untuk beribadah', emoji: '👖', badge: '' },
+            { id: 15, name: 'Gamis Remaja', category: 'wanita', price: 245000, desc: 'Gamis trendy untuk remaja muslimah', emoji: '👗', badge: 'New' },
+            { id: 16, name: 'Set Koko Keluarga', category: 'pria', price: 550000, desc: 'Set baju koko untuk ayah dan anak', emoji: '👨‍👦', badge: 'Best Seller' }
+        ];
+
+        let cart = [];
+        let currentFilter = 'semua';
+
+        function formatRupiah(amount) {
+            return 'Rp ' + amount.toLocaleString('id-ID');
+        }
+
+        function displayProducts() {
+            const grid = document.getElementById('productsGrid');
+            const filteredProducts = currentFilter === 'semua' 
+                ? products 
+                : products.filter(p => p.category === currentFilter);
+            
+            grid.innerHTML = filteredProducts.map(product => `
+                <div class="product-card">
+                    <div class="product-image">
+                        ${product.emoji}
+                        ${product.badge ? `<div class="product-badge">${product.badge}</div>` : ''}
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">${product.category.toUpperCase()}</div>
+                        <h3 class="product-name">${product.name}</h3>
+                        <p class="product-desc">${product.desc}</p>
+                        <div class="product-size">
+                            <span class="size-option">S</span>
+                            <span class="size-option">M</span>
+                            <span class="size-option">L</span>
+                            <span class="size-option">XL</span>
+                        </div>
+                        <p class="product-price">${formatRupiah(product.price)}</p>
+                        <button class="add-to-cart" onclick="addToCart(${product.id})">
+                            🛒 Tambah ke Keranjang
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterProducts(category) {
+            currentFilter = category;
+            displayProducts();
+            
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            
+            updateCart();
+            
+            // Animasi notifikasi
+            const cartIcon = document.querySelector('.cart-icon');
+            cartIcon.style.transform = 'scale(1.2)';
+            setTimeout(() => {
+                cartIcon.style.transform = 'scale(1)';
+            }, 200);
+        }
+
+        function updateCart() {
+            const cartCount = document.getElementById('cartCount');
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<div class="cart-empty"><p style="font-size: 3rem;">🛒</p><p>Keranjang belanja masih kosong</p></div>';
+                cartTotal.textContent = 'Total: Rp 0';
+                return;
+            }
+            
+            cartItems.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <div class="cart-item-info">
+                        <div class="cart-item-name">${item.emoji} ${item.name}</div>
+                        <div class="cart-item-price">${formatRupiah(item.price)} × ${item.quantity}</div>
+                    </div>
+                    <div style="font-weight: bold; font-size: 1.2rem; color: #2d8659;">
+                        ${formatRupiah(item.price * item.quantity)}
+                    </div>
+                </div>
+            `).join('');
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            cartTotal.textContent = `Total: ${formatRupiah(total)}`;
+        }
+
+        function toggleCart() {
+            const modal = document.getElementById('cartModal');
+            modal.style.display = modal.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Keranjang belanja Anda masih kosong
